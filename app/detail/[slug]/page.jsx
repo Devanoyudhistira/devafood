@@ -13,8 +13,8 @@ import * as motion from "motion/react-client"
 import { Check2Square } from "react-bootstrap-icons"
 export default async function Page({ params }) {
     const { slug } = await params
-    const { data } = await supabase.from("food").select("*").eq("id", slug).single()
-    const { data: topping } = await supabase.from("toppings").select("nama,makanan,harga,id").eq("makanan", data.id)
+    const { data } = await supabase.schema("devafood").from("food").select("*").eq("id", slug).single()
+    const { data: topping } = await supabase.schema("devafood").from("toppings").select("nama,makanan,harga,id").eq("makanan", data.id)
     /** @type {Food{}} */
     const food = data
     return (

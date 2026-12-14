@@ -33,7 +33,7 @@ export async function POST(Request) {
     }, 
   };
 
-  const {data} = await supabase.from("recipient").insert({
+  const {data} = await supabase.schema("devafood").from("recipient").insert({
     meja:namapembeli,
     grossprice:harga,
     status:"waiting",

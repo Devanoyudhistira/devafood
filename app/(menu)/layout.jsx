@@ -27,7 +27,7 @@ export default async function RootLayout({ children }) {
   }
   const { data: user } = await supabaseserver.auth.getUser()
   const { data: admindata, error: adminerror } = await supabase
-    .from("admin")
+    .schema("devafood").schema("devafood").from("admin")
     .select("id")
     .eq("uuid", user.user.id).single();
   if (admindata) {
@@ -35,7 +35,7 @@ export default async function RootLayout({ children }) {
   }
   const userid = data?.user.id
   console.log(userid)
-  const { data: tabledata } = await supabase.from("meja").select("nomer_meja").eq("uuid", userid).single()
+  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja").eq("uuid", userid).single()
   console.log(tabledata)
   return (
     <main className="flex flex-col items-center w-full h-auto pb-18">

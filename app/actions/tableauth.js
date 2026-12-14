@@ -9,7 +9,7 @@ export async function Login(prev, formdata) {
   const email = formdata.get("email");
   const password = formdata.get("password");
 
-  const { data: tablestatus } = await supabase
+  const { data: tablestatus } = await supabase.schema("devafood")
     .from("meja")
     .select("status")
     .eq("email_meja", email)
@@ -17,7 +17,7 @@ export async function Login(prev, formdata) {
   if (tablestatus.status !== "kosong") {
     return { code: 400, message: "meja tersebut tidak dapat dipilih" };
   }
-  const { error: updateerror, data: updatedata } = await supabase
+  const { error: updateerror, data: updatedata } = await supabase.schema("devafood")
     .from("meja")
     .update({ status: "berisi" })
     .eq("email_meja", email)
@@ -44,7 +44,7 @@ export async function Logout(prev, formdata) {
   const supabaseserver = await createClient();
   const { data: user } = await supabaseserver.auth.getUser();
   const userid = user.user.id;
-  const { data: tablestatus, error } = await supabase
+  const { data: tablestatus, error } = await supabase.schema("devafood")
     .from("meja")
     .update({
       status: "kosong",
@@ -66,7 +66,7 @@ export async function loginotp(formdata) {
   const supabaseserver = await createClient();
   const otp = formdata.getAll("otp").map(e => e ).reduce((e,i) => e + i)
   console.log(otp)
-  const { data: tablestatus, error } = await supabase
+  const { data: tablestatus, error } = await supabase.schema("devafood")
     .from("meja")
     .update({
       status: "kosong",
