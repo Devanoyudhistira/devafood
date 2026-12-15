@@ -27,7 +27,7 @@ export default async function Layoutadmin({ children }) {
                     <h1 className="text-xl font-extrabold text-orange-600" > devafood </h1>
                 </div>
                 <form action={logoutadmin}>
-                    <button className="text-md font-medium items-center flex p-2" type="submit">Log out</button>
+                    <button className="text-md font-medium items-center bg-orange-600 flex p-2" type="submit">Log out</button>
                 </form>
             </nav>
             {children}

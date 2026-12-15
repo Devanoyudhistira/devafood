@@ -1,13 +1,32 @@
-"use server"
 import { addorder } from "@/app/actions/crudorder"
 import Foodcard from "./foodcard"
+import { Plus_Jakarta_Sans } from "next/font/google"
+import Toppick from "./top_pick"
+import { Alatsi } from "next/font/google";
+import Menuallcontainer from "./menu_all_container";
 
-export default async function Menucontainer({food}){
-    return(
-        <div className="w-full px-6 mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-6 gap-x-2 pb-10" >
-        {food.map(
-          e => <Foodcard addorder={addorder} nama={e.name} id={e.id} image={e.gambar.trimEnd()} harga={e.harga} desc={e.description} key={e.id}  />
-        )}
+
+const alatsi = Alatsi({ weight: "400" })
+const jakarta = Plus_Jakarta_Sans()
+
+export default function Menucontainer({ food }) {
+  return (
+    <div className={`w-full px-6 mt-4 flex flex-col  gap-y-6 gap-x-2 pb-10 ${jakarta.className}`} >
+      <div>
+        <h1 className={`text-xl capitalize font-semibold ${alatsi.className}`} > Top Picks on the table </h1>
+        <div className="flex items-center gap-6 pb-2 overflow-x-auto mt-2" >
+          {food.slice(0, 3).map(e =>
+            <Toppick key={e.id} harga={e.harga} name={e.name} image={e.gambar ? e.gambar.trimEnd() : null} />
+          )}
+        </div>
       </div>
-    )
+      <div>
+        <h1 className={`text-xl capitalize font-semibold ${alatsi.className}`} > Explore all items </h1>
+        <Menuallcontainer food={food} category={"makanan"}   addorder={addorder} />
+        <Menuallcontainer food={food} category={"drink"}  addorder={addorder} />
+        <Menuallcontainer food={food} category={"snack"}  addorder={addorder} />
+      </div>
+
+    </div>
+  )
 }
