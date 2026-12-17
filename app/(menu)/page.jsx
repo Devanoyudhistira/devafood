@@ -23,8 +23,7 @@ export default async function Home() {
   const food = data ?? []  
   return (
     <>
-      <Menucontainer food={food} />
-      <Footer status={"main"} />
+      <Menucontainer food={food} />      
     </>
   );
 }

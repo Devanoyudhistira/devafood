@@ -5,18 +5,49 @@ import { BoxArrowLeft } from "react-bootstrap-icons"
 import * as motion from "motion/react-client"
 import Orderadd from "../flashmessage/orderadd"
 import Logoutprompt from "./logoutprompt"
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+import { Bell } from "lucide-react"
+import {
+    Avatar,
+    AvatarBadge,
+    AvatarFallback,
+    AvatarImage,
+} from "@/components/ui/avatar"
+import { LocationEditIcon } from "lucide-react"
 
-export default function Navbar({ text, logoutbutton }) {
+export default function Navbar({ session, logoutbutton }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
-    const [showprompt,setshowprompt] = useState(false)
+    const [showprompt, setshowprompt] = useState(false)
+    const [dinelocation, setdinelocation] = useState(session)
 
-    return (<nav className="w-full px-3 h-15 flex items-center justify-between  " >
+    console.log(dinelocation)
+
+    return (<nav className="w-full px-3 py-2 h-15 flex items-center justify-between  " >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
-        <h1 className="text-lg font-semibold text-orange-400" > table {text || 1}</h1>        
-            <motion.button whileTap={{ scale:0.8 }} onClick={() => setshowprompt(true)} type="submit" className="flex items-center justify-center w-12 h-12 bg-orange-100 rounded-full " >
-                <BoxArrowLeft size={26} className="text-orange-600" />
-            </motion.button>   
-            <Logoutprompt loading={pending} logoutbutton={logoutaction} showcondition={showprompt} cancelbutton={()=> setshowprompt(false)} />     
+        <div>
+            <div>
+                {
+                    dinelocation ?
+                        <h1 className="text-sm flex items-center gap-2 font-semibold" > {dinelocation === "dine" ? <span className="text-orange-700 font-medium uppercase" >dine in</span> : <span className="text-orange-500 font-medium uppercase"> take away</span>} </h1>
+                        :
+                        <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
+                }
+            </div>
+            <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>
+        </div>
+        {session && <Avatar className="flex flex-col items-center justify-center size-10" >
+            <Bell className="text-orange-800" />
+            <AvatarBadge className="bg-red-500 animate-pulse" >  </AvatarBadge>
+        </Avatar>}
+        <Logoutprompt loading={pending} logoutbutton={logoutaction} showcondition={showprompt} cancelbutton={() => setshowprompt(false)} />
     </nav>)
 }

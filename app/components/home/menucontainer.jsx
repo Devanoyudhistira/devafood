@@ -11,7 +11,7 @@ const jakarta = Plus_Jakarta_Sans()
 
 export default function Menucontainer({ food }) {
   return (
-    <div className={`w-full px-6 mt-4 flex flex-col  gap-y-6 gap-x-2 pb-10 ${jakarta.className}`} >
+    <div className={`w-full px-3 mt-4 flex flex-col  gap-y-6 gap-x-2 pb-10 ${jakarta.className}`} >
       <div>
         <h1 className={`text-xl capitalize font-semibold ${alatsi.className}`} > Top Picks on the table </h1>
         <div className="flex items-center gap-6 pb-2 overflow-x-auto mt-2" >
@@ -21,10 +21,10 @@ export default function Menucontainer({ food }) {
         </div>
       </div>
       <div>
-        <h1 className={`text-xl capitalize font-semibold ${alatsi.className}`} > Explore all items </h1>
-        <Menuallcontainer food={food} category={"makanan"}   addorder={addorder} />
-        <Menuallcontainer food={food} category={"drink"}  addorder={addorder} />
-        <Menuallcontainer food={food} category={"snack"}  addorder={addorder} />
+        <h1 className={`text-2xl mb-3 text-orange-600 capitalize font-semibold ${alatsi.className}`} > Explore all items </h1>
+        <Menuallcontainer food={food} category={"makanan"} addorder={addorder} />
+        <Menuallcontainer food={food} category={"drink"} addorder={addorder} />
+        <Menuallcontainer food={food} category={"snack"} addorder={addorder} />
       </div>
 
     </div>
