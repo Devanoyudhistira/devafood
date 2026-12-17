@@ -27,7 +27,7 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const supabaseserver = await createClient()
   const { data } = await supabaseserver.auth.getUser()
-  const { data: session } = await supabaseserver.auth.getSession()
+  const { data: session } = await supabaseserver.auth.getSession() 
   // if (!session.session) {
   //   redirect("/table")
   // }
