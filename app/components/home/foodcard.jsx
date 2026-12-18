@@ -7,16 +7,22 @@ import Image from "next/image"
 import Link from "next/link"
 import * as motion from "motion/react-client"
 import Orderadd from "../flashmessage/orderadd"
-import { useActionState } from "react"
+import { useActionState, useState } from "react"
 import { Plus } from "lucide-react"
 import { PlusIcon } from "lucide-react"
 import { Plus_Jakarta_Sans } from "next/font/google"
+import Modal_order from "./modal_order"
+import { Badge } from "@/components/ui/badge"
 
 const jakarta = Plus_Jakarta_Sans()
 
-export default function Foodcard({ nama, harga, image, desc, id, addorder }) {
+export default function Foodcard({ nama, harga, image, desc, id, addorder, topping }) {
 
     const [state, orderact, pending] = useActionState(addorder, null)
+    const [foodOrder, setfoodOrder] = useState(false)
+    
+
+    const toppinglist = topping.filter(e => e.makanan === id)    
 
     return (<div className={`w-full h-34 font-${jakarta.className} bg-white px-2 py-1 flex gap-2 items-center rounded-2xl overflow-hidden shadow-xs shadow-gray-700/30 relative`} >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
@@ -24,11 +30,17 @@ export default function Foodcard({ nama, harga, image, desc, id, addorder }) {
         <div className="flex items-start gap-2" >
         </div>
         <div className="flex flex-col  h-full w-full justify-between" >
-            <h1 className="text-lg  font-medium  " > {nama} </h1>
-            <form action={orderact} className="w-full  py-1 flex items-center justify-between">
+            <div>
+                <h1 className="text-lg  font-semibold text-orange-600  " > {nama} </h1>
+                <div className="flex flex-wrap gap-1 items-center" >
+                    {toppinglist.map(e => <Badge className={`bg-orange-200 text-orange-700 flex items-center justify-center font-medium`} key={e.id} >{e.nama} </Badge>)}
+                </div>
+            </div>
+            <div className="w-full  py-1 flex items-center justify-between">
                 <h1 className="text-xl font-bold text-orange-600" > {convertToMoney(harga)} </h1>
-                <button className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>
-            </form>
+                <button onClick={() => setfoodOrder(!foodOrder)} className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>
+            </div>
         </div>
+        <Modal_order topping={toppinglist}  setOpen={setfoodOrder} open={foodOrder} />
     </div>)
 } ''
