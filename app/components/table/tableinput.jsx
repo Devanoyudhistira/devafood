@@ -12,6 +12,7 @@ import {
     FieldTitle,
 } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { UtensilsCrossed } from "lucide-react";
 const Instrument = Instrument_Sans({ weight: "400" })
 
 export default function Tableinput({ color, textcolor, status, text, nomor, id, kursi, loginact, email, password }) {
@@ -23,15 +24,16 @@ export default function Tableinput({ color, textcolor, status, text, nomor, id, 
     console.log(id)
     return (
 
-        <FieldLabel className={`border-2 w-full has-enabled:hover:bg-orange-200 has-disabled:hover:bg-gray-100 has-data-checked:bg-orange-500/40 hover:bg-orange-300`} htmlFor={id}>
+        <FieldLabel className={`border-2 w-full  border-orange-700 bg-orange-100 has-disabled:bg-accent has-enabled:hover:bg-orange-200 has-disabled:hover:bg-gray-100 h-20 flex-row flex has-data-checked:bg-orange-500/60 hover:bg-orange-300`} htmlFor={id}>
             <Field orientation="horizontal">
+            <div className="size-max p-2 bg-orange-600 rounded-lg" > <UtensilsCrossed className="size-4" /> </div>
                 <FieldContent>
-                    <FieldTitle>Plus</FieldTitle>
-                    <FieldDescription>
-                        {status} kursi {nomor}
+                    <FieldTitle className={"font-semibold text-sm"} >Table {nomor} </FieldTitle>
+                    <FieldDescription className={"text-sm font-medium text-orange-900 capitalize"} >
+                        {status === "kosong" ? `${nomor} chair` : "Occupied"  } 
                     </FieldDescription>
                 </FieldContent>
-                <RadioGroupItem  disabled={status === "berisi"} value={id} id={id} />
+                <RadioGroupItem className={""}  disabled={status === "berisi"} value={nomor} id={id} />
             </Field>
         </FieldLabel>
     )

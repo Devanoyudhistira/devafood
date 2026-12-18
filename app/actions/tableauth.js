@@ -6,8 +6,11 @@ import supabase from "../supabase/supabase";
 
 export async function Login(prev, formdata) {
   const supabase = await createClient();
-  const email = formdata.get("email");
-  const password = formdata.get("password");
+  const email = `table${formdata.get("email")}@gmail.com` 
+  const password = "password";
+
+  console.log(`table${email}@gmail.com`)
+  console.log(password)
 
   const { data: tablestatus } = await supabase.schema("devafood")
     .from("meja")
@@ -17,6 +20,7 @@ export async function Login(prev, formdata) {
   if (tablestatus.status !== "kosong") {
     return { code: 400, message: "meja tersebut tidak dapat dipilih" };
   }
+  console.log(tablestatus)
   const { error: updateerror, data: updatedata } = await supabase.schema("devafood")
     .from("meja")
     .update({ status: "berisi" })

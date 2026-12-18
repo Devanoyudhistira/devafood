@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/avatar"
 import { LocationEditIcon } from "lucide-react"
 
-export default function Navbar({ session, logoutbutton }) {
+export default function Navbar({ session, logoutbutton ,tablenumber}) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
     const [showprompt, setshowprompt] = useState(false)
@@ -36,13 +36,13 @@ export default function Navbar({ session, logoutbutton }) {
         <div>
             <div>
                 {
-                    dinelocation ?
-                        <h1 className="text-sm flex items-center gap-2 font-semibold" > {dinelocation === "dine" ? <span className="text-orange-700 font-medium uppercase" >dine in</span> : <span className="text-orange-500 font-medium uppercase"> take away</span>} </h1>
+                    tablenumber ?
+                        <h1 className="text-sm flex items-center gap-2 font-semibold" > {tablenumber ? <span className="text-orange-700 font-medium uppercase" >dine in</span> : <span className="text-orange-500 font-medium uppercase"> take away</span>} </h1>
                         :
                         <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
                 }
             </div>
-            <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>
+            {tablenumber  ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1>  : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
         </div>
         {session && <Avatar className="flex flex-col items-center justify-center size-10" >
             <Bell className="text-orange-800" />
