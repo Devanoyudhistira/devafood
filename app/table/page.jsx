@@ -16,8 +16,7 @@ export default async function Page() {
     return (
         <main className="px-1 pb-10 flex flex-col items-center" >
             <div className="flex flex-col px-4 mt-4 w-full " >
-              <Tableform data={data}/>
-           
+              <Tableform data={data}/>           
             </div>
         </main>
     )

@@ -1,19 +1,8 @@
 "use client"
 
 import { useActionState, useState } from "react"
-import { BoxArrowLeft } from "react-bootstrap-icons"
-import * as motion from "motion/react-client"
 import Orderadd from "../flashmessage/orderadd"
 import Logoutprompt from "./logoutprompt"
-import {
-    Select,
-    SelectContent,
-    SelectGroup,
-    SelectItem,
-    SelectLabel,
-    SelectTrigger,
-    SelectValue,
-} from "@/components/ui/select"
 import { Bell } from "lucide-react"
 import {
     Avatar,
@@ -22,8 +11,10 @@ import {
     AvatarImage,
 } from "@/components/ui/avatar"
 import { LocationEditIcon } from "lucide-react"
+import { Utensils } from "lucide-react"
+import { Motorbike } from "lucide-react"
 
-export default function Navbar({ session, logoutbutton ,tablenumber}) {
+export default function Navbar({ session, logoutbutton, tablenumber, customerstatus }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
     const [showprompt, setshowprompt] = useState(false)
@@ -37,14 +28,20 @@ export default function Navbar({ session, logoutbutton ,tablenumber}) {
             <div>
                 {
                     tablenumber ?
-                        <h1 className="text-sm flex items-center gap-2 font-semibold" > {tablenumber ? <span className="text-orange-700 font-medium uppercase" >dine in</span> : <span className="text-orange-500 font-medium uppercase"> take away</span>} </h1>
+                        <h1 className="text-sm flex items-center gap-2 font-semibold" >
+                            {tablenumber ?
+                                <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3"  />  dine in</span>
+                                :
+                                <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
+                            }
+                        </h1>
                         :
                         <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
                 }
             </div>
-            {tablenumber  ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1>  : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
+            {tablenumber ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
         </div>
-        {session && <Avatar className="flex flex-col items-center justify-center size-10" >
+        {!customerstatus && <Avatar className="flex flex-col items-center justify-center size-10" >
             <Bell className="text-orange-800" />
             <AvatarBadge className="bg-red-500 animate-pulse" >  </AvatarBadge>
         </Avatar>}

@@ -10,6 +10,7 @@ import { MapPin } from "lucide-react";
 import { Utensils } from "lucide-react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
+import { createClient } from "../supabase/server";
 
 const inter = Inter({ weight: "600" })
 const jakarta = Plus_Jakarta_Sans({})
@@ -28,9 +29,14 @@ const jakarta = Plus_Jakarta_Sans({})
 
 
 export default async function Home() {
+  const supabaseserver = await createClient()
   const { data } = await supabase.schema("devafood").from("food").select("*")
+  const { data: userdata } = await supabaseserver.auth.getUser()
   /** @type {Food[]} */
   const food = data ?? []
+  const userid = userdata?.user.id
+  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid).single()
+  const customertable = tabledata.status === "kosong"
   return (
     <>
       <div className="w-full flex flex-col gap-2 px-2 py-1 " >
@@ -42,22 +48,24 @@ export default async function Home() {
             <input placeholder="Search your foods" type="text" name="searchfood" id="searchfood" className="w-full pl-3 py-1 h-full bg-stone-100/15 border-orange-600 " />
           </label>
         </form>
-        <div className="w-[93%] self-center min-h-32 py-1 max-h-max bg-orange-200 px-2 flex flex-col gap-1 rounded-lg" >
-          <div className={`${inter.className} px-4`} >
-            <h1 className="text-[15px] Font-semibold " >Where should we bring your order</h1>
-            <p className="text-sm font-medium text-gray-100" > Enter your address or your table number to pick so we can deliver your food </p>
-          </div>
-          <div className={`w-full mt-2 self-end text-xs flex justify-evenly items-center ${jakarta.className} `} >
-            <Link href={"/table"} >
-              <Button variant="secondary" className={"bg-orange-500 hover:bg-orange-400 font-semibold"} >
-                <Utensils /> Enter Table
+        {customertable &&
+          <div className="w-[93%] self-center min-h-32 py-1 max-h-max bg-orange-200 px-2 flex flex-col gap-1 rounded-lg" >
+            <div className={`${inter.className} px-4`} >
+              <h1 className="text-[15px] Font-semibold " >Where should we bring your order</h1>
+              <p className="text-sm font-medium text-gray-100" > Enter your address or your table number to pick so we can deliver your food </p>
+            </div>
+            <div className={`w-full mt-2 self-end text-xs flex justify-evenly items-center ${jakarta.className} `} >
+              <Link href={"/table"} >
+                <Button variant="secondary" className={"bg-orange-500 hover:bg-orange-400 font-semibold"} >
+                  <Utensils /> Enter Table
+                </Button>
+              </Link>
+              <Button variant="secondary" className={`font-semibold`} >
+                <MapPin /> Enter address
               </Button>
-            </Link>
-            <Button variant="secondary" className={`font-semibold`} >
-              <MapPin /> Enter address
-            </Button>
+            </div>
           </div>
-        </div>
+        }
       </div>
       <Menucontainer food={food} />
     </>

@@ -24,13 +24,13 @@ export default function Tableinput({ color, textcolor, status, text, nomor, id, 
     console.log(id)
     return (
 
-        <FieldLabel className={`border-2 w-full  border-orange-700 bg-orange-100 has-disabled:bg-accent has-enabled:hover:bg-orange-200 has-disabled:hover:bg-gray-100 h-20 flex-row flex has-data-checked:bg-orange-500/60 hover:bg-orange-300`} htmlFor={id}>
-            <Field orientation="horizontal">
+        <FieldLabel className={`border-2 w-full px-0 py-0 border-orange-700 gap-0 bg-orange-100 has-disabled:bg-accent has-enabled:hover:bg-orange-200 has-disabled:hover:bg-gray-100 h-20 flex-row flex has-data-checked:bg-orange-500/60 hover:bg-orange-300`} htmlFor={id}>
+            <Field className={"gap-2"} orientation="horizontal">
             <div className="size-max p-2 bg-orange-600 rounded-lg" > <UtensilsCrossed className="size-4" /> </div>
                 <FieldContent>
                     <FieldTitle className={"font-semibold text-sm"} >Table {nomor} </FieldTitle>
                     <FieldDescription className={"text-sm font-medium text-orange-900 capitalize"} >
-                        {status === "kosong" ? `${nomor} chair` : "Occupied"  } 
+                        {status === "kosong" ? `${kursi} chair` : "Occupied"  } 
                     </FieldDescription>
                 </FieldContent>
                 <RadioGroupItem className={""}  disabled={status === "berisi"} value={nomor} id={id} />
