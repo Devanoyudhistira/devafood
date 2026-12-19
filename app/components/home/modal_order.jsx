@@ -21,7 +21,7 @@ import { useState } from "react"
 
 export default function Modal_order({open,setOpen,topping}) {    
 
-    const [selectedtopping,setsellectedtopping] = useState()
+    const [selectedtopping,setsellectedtopping] = useState("")
     console.log(selectedtopping)
     return <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>        
         <DrawerContent>

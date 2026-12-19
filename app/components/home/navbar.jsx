@@ -13,6 +13,9 @@ import {
 import { LocationEditIcon } from "lucide-react"
 import { Utensils } from "lucide-react"
 import { Motorbike } from "lucide-react"
+import { Receipt } from "lucide-react"
+import { ScrollText } from "lucide-react"
+import Link from "next/link"
 
 export default function Navbar({ session, logoutbutton, tablenumber, customerstatus }) {
 
@@ -30,7 +33,7 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
                     tablenumber ?
                         <h1 className="text-sm flex items-center gap-2 font-semibold" >
                             {tablenumber ?
-                                <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3"  />  dine in</span>
+                                <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
                                 :
                                 <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
                             }
@@ -41,10 +44,13 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
             </div>
             {tablenumber ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
         </div>
-        {!customerstatus && <Avatar className="flex flex-col items-center justify-center size-10" >
-            <Bell className="text-orange-800" />
-            <AvatarBadge className="bg-red-500 animate-pulse" >  </AvatarBadge>
-        </Avatar>}
+        {!customerstatus && <Link href={"/preview"} >
+            <Avatar className="flex flex-col items-center justify-center size-10" >
+                <ScrollText className="text-orange-800" />
+                <AvatarBadge className="bg-red-500 animate-pulse" >  </AvatarBadge>
+            </Avatar>
+        </Link>
+        }
         <Logoutprompt loading={pending} logoutbutton={logoutaction} showcondition={showprompt} cancelbutton={() => setshowprompt(false)} />
     </nav>)
 }
