@@ -17,22 +17,25 @@ import Totalprice from "../components/preview/totalprice";
 const jakarta = Plus_Jakarta_Sans({ weight: "500" })
 
 export default async function Page() {
-    // const supabaseserver = await createClient()
-    // const {data:user} =await  supabaseserver.auth.getUser()    
-    // const {data:table} = await supabase.schema("devafood").from("meja").select("*").eq("uuid",user.user.id).single()    
-    // const { data } = await supabase.schema("devafood").from("order").select("id,food(id,name,gambar,harga),quantity,toppings,toppings_price").eq("table", table.id).order("id", { ascending: true })        
+    const supabaseserver = await createClient()
+    const {data:user} =await  supabaseserver.auth.getUser()    
+    const {data:table} = await supabase.schema("devafood").from("meja").select("*").eq("uuid",user.user.id).single()    
+    const { data } = await supabase.schema("devafood").from("order").select("id,*,devafood(id,name,gambar,harga)").eq("table", table.id).order("id", { ascending: true })    
+    const {data:topping,error} = await supabase.schema("devafood").from("topping_order").select("*,topping_id(nama,harga,id)").in("order_id" ,data.map(e => e.id))
+    console.log(topping)    
+    console.log(error)    
     return (
         <main className={"w-full flex flex-col  " + jakarta.className} >
-            <Navbar />
+            <Navbar tablenumber={table.nomer_meja} />
             <div className="flex flex-col gap-2 mt-4" >
                 <div className="w-full px-2 flex justify-between items-center" >
                     <h1 className="text-lg font-bold" >Food you order</h1>
                     <Link href={"/"} > <Button variant="outline" size="sm" className={`text-sm font-medium`} > + Add more </Button> </Link>
                 </div>
                 <div className="flex flex-col gap-2 items-center" >
-                    <Previewcard />
-                    <Previewcard />
-                    <Previewcard />
+                    {data.map(e => 
+                    <Previewcard key={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />
+                    )}
                 </div>
             </div>
             <Totalprice />

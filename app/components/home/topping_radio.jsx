@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { UtensilsCrossed } from "lucide-react"
+import { Checkbox } from "../ui/checkbox"
 
 
 export default function Toppingradio({ name, harga, id }) {
@@ -16,7 +17,7 @@ export default function Toppingradio({ name, harga, id }) {
                 <h1> {name} </h1>
                 <h1> {harga} </h1>
             </FieldContent>
-            <RadioGroupItem className={""} value={name} id={id} />
+            <Checkbox className={"data-checked:bg-orange-600 data-checked:border-orange-800 "} value={name} id={id} />
         </Field>
     </FieldLabel>
 }

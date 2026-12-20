@@ -30,9 +30,9 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
         <div>
             <div>
                 {
-                    tablenumber ?
+                    !customerstatus ?
                         <h1 className="text-sm flex items-center gap-2 font-semibold" >
-                            {tablenumber ?
+                            { tablenumber ?
                                 <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
                                 :
                                 <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
@@ -42,7 +42,7 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
                         <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
                 }
             </div>
-            {tablenumber ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
+            {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
         </div>
         {!customerstatus && <Link href={"/preview"} >
             <Avatar className="flex flex-col items-center justify-center size-10" >
