@@ -18,12 +18,12 @@ const jakarta = Plus_Jakarta_Sans({ weight: "500" })
 
 export default async function Page() {
     const supabaseserver = await createClient()
-    const {data:user} =await  supabaseserver.auth.getUser()    
-    const {data:table} = await supabase.schema("devafood").from("meja").select("*").eq("uuid",user.user.id).single()    
-    const { data } = await supabase.schema("devafood").from("order").select("id,*,devafood(id,name,gambar,harga)").eq("table", table.id).order("id", { ascending: true })    
-    const {data:topping,error} = await supabase.schema("devafood").from("topping_order").select("*,topping_id(nama,harga,id)").in("order_id" ,data.map(e => e.id))
-    console.log(topping)    
-    console.log(error)    
+    const { data: user } = await supabaseserver.auth.getUser()
+    const { data: table } = await supabase.schema("devafood").from("meja").select("*").eq("uuid", user.user.id).single()
+    const { data } = await supabase.schema("devafood").from("preview").select("id,*,devafood(id,name,gambar,harga)").eq("table", table.id).order("id", { ascending: true })
+    const { data: topping, error } = await supabase.schema("devafood").from("topping_preview").select("*,topping_id(nama,harga,id)").in("order_id", data.map(e => e.id))
+    console.log(topping)
+    const totalprice = data.reduce((acc, current) => {return acc + current.devafood.harga;}, 0) + topping.reduce((acc, current) => {return acc + current.topping_id.harga}, 0)    
     return (
         <main className={"w-full flex flex-col  " + jakarta.className} >
             <Navbar tablenumber={table.nomer_meja} />
@@ -33,12 +33,12 @@ export default async function Page() {
                     <Link href={"/"} > <Button variant="outline" size="sm" className={`text-sm font-medium`} > + Add more </Button> </Link>
                 </div>
                 <div className="flex flex-col gap-2 items-center" >
-                    {data.map(e => 
-                    <Previewcard key={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />
+                    {data.map(e =>
+                        <Previewcard key={e.id} id={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />
                     )}
                 </div>
             </div>
-            <Totalprice />
+            <Totalprice price={totalprice} />
             <Button variant="default" size="sm" className={`bg-orange-500 font-bold text-sm `} > Place order </Button>
         </main>
     )

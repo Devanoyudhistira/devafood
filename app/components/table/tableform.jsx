@@ -22,7 +22,7 @@ export default function Tableform({ data }) {
     return <form action={logintable}>
         <Field className={`gap-0.5 ${instrument.className}`} >
             <FieldLabel className={"text-sm font-semibold"} > Customer name </FieldLabel>
-            <Input name="Atasnama" className="text-lg py-1 px-1 rounded-md" placeholder="enter your name here" />
+            <Input name="customer_name" required className="text-lg py-1 px-1 rounded-md" placeholder="enter your name here" />
         </Field>
         <h1 className={`${alatsi.className} text-xl mt-2 font-semibold capitalize`} > Choose a table </h1>
         <div className="flex justify-center items-center self-center w-[95%] bg-white rounded-2xl gap-3 " >

@@ -10,7 +10,7 @@ import supabase from "@/app/supabase/supabase"
 const alatsi = Alatsi({ weight: "400" })
 const jakarta = Plus_Jakarta_Sans()
 
-export default async function Menucontainer({ food }) {
+export default async function Menucontainer({ food ,table}) {
   const { data } = await supabase.schema("devafood").from("toppings").select("*")  
   return (
     <div className={`w-full px-3 mt-4 flex flex-col  gap-y-6 gap-x-2 pb-10 ${jakarta.className}`} >
@@ -24,9 +24,9 @@ export default async function Menucontainer({ food }) {
       </div>
       <div>
         <h1 className={`text-2xl mb-3 text-orange-600 capitalize font-semibold ${alatsi.className}`} > Explore all items </h1>
-        <Menuallcontainer topping={data} food={food} category={"makanan"} addorder={addorder} />
-        <Menuallcontainer topping={data} food={food} category={"drink"} addorder={addorder} />
-        <Menuallcontainer topping={data} food={food} category={"snack"} addorder={addorder} />
+        <Menuallcontainer table={table} topping={data} food={food} category={"makanan"} addorder={addorder} />
+        <Menuallcontainer table={table} topping={data} food={food} category={"drink"} addorder={addorder} />
+        <Menuallcontainer table={table} topping={data} food={food} category={"snack"} addorder={addorder} />
       </div>
 
     </div>

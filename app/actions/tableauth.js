@@ -8,6 +8,7 @@ export async function Login(prev, formdata) {
   const supabase = await createClient();
   const email = `table${formdata.get("email")}@gmail.com` 
   const password = "password";
+  const name = formdata.get("customer_name")
 
   console.log(`table${email}@gmail.com`)
   console.log(password)
@@ -23,7 +24,7 @@ export async function Login(prev, formdata) {
   console.log(tablestatus)
   const { error: updateerror, data: updatedata } = await supabase.schema("devafood")
     .from("meja")
-    .update({ status: "berisi" })
+    .update({ status: "berisi",nama:"" })
     .eq("email_meja", email)
     .select("*");
 

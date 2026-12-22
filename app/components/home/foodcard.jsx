@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge"
 
 const jakarta = Plus_Jakarta_Sans()
 
-export default function Foodcard({ nama, harga, image, desc, id, addorder, topping }) {
+export default function Foodcard({ nama, harga, image, desc, id, addorder, topping,table }) {
 
     const [state, orderact, pending] = useActionState(addorder, null)
     const [foodOrder, setfoodOrder] = useState(false)
@@ -41,6 +41,6 @@ export default function Foodcard({ nama, harga, image, desc, id, addorder, toppi
                 <button onClick={() => setfoodOrder(!foodOrder)} className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>
             </div>
         </div>
-        <Modal_order topping={toppinglist}  setOpen={setfoodOrder} open={foodOrder} />
+        <Modal_order topping={toppinglist} id={id} table={table} setOpen={setfoodOrder} open={foodOrder} />
     </div>)
 } ''

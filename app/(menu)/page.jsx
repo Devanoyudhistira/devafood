@@ -35,7 +35,7 @@ export default async function Home() {
   /** @type {Food[]} */
   const food = data ?? []
   const userid = userdata?.user.id
-  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid).single()
+  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status,id").eq("uuid", userid).single()
   const customertable = tabledata.status === "kosong"
   return (
     <>
@@ -67,7 +67,7 @@ export default async function Home() {
           </div>
         }
       </div>
-      <Menucontainer food={food} />
+      <Menucontainer table={tabledata.id} food={food} />
     </>
   );
 }
