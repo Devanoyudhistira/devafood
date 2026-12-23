@@ -9,10 +9,10 @@ import { useEffect, useRef, useState } from "react"
 
 export default function Previewcard({ foodname, image, foodprice, toppinglist, id, oriquantity, setprice, price }) {
 
-    
+
     const [quantity, setquantity] = useState(oriquantity)
     const timeoutRef = useRef(null);
-    function handleQuantityChange(value) {
+    function handleQuantityChange(value, plus) {
         const newQuantity = Math.max(1, value);
 
         setquantity(newQuantity);
@@ -24,11 +24,12 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
 
 
         timeoutRef.current = setTimeout(async () => {
-            const { error } = await supabase.rpc("increment_quantity", { food_id: id, ammount: quantity + 1 })
+            const { error } = await supabase.rpc("increment_quantity", { food_id: id, ammount: newQuantity })
             console.log(error)
         }, 700);
-
-        setprice(price + (foodprice + toppingprice))
+        if (value > 1) {
+            setprice(plus ? price + (foodprice + toppingprice) : price - (foodprice + toppingprice))
+        }
     }
 
     useEffect(() => {
@@ -52,8 +53,8 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
                         id === e.order_id && <Badge key={e.id} className={`bg-orange-200 text-orange-700 flex items-center justify-center font-medium`} >{e.topping_id.nama} </Badge>
                     )}
                 </div>
-                <Quantitybutton addquantity={() => handleQuantityChange(quantity + 1)}
-                    reducequantity={() => handleQuantityChange(quantity - 1)} number={quantity} />
+                <Quantitybutton addquantity={() => handleQuantityChange(quantity + 1, true)}
+                    reducequantity={() => handleQuantityChange(quantity - 1, false)} number={quantity} />
             </div>
             <h2 className="text-lg font-bold" > {convertToMoney(quantity * (foodprice + toppingprice))} </h2>
         </div>

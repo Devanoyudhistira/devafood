@@ -24,6 +24,7 @@ export default function Wrapper({ data, topping, totalprice }) {
     }
     const dataprice = data.map(e => ((e.devafood.harga + toppingcount(e.id)) * e.quantity))
     console.log(dataprice)
+    console.log(dataprice.reduce((e,t) => e + t) )
     const [price, setprice] = useState(dataprice.reduce((e,t) => e + t) )
 
     return <div className="flex flex-col " >
