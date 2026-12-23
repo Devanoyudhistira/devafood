@@ -34,9 +34,9 @@ export default async function Home() {
   const { data: userdata } = await supabaseserver.auth.getUser()
   /** @type {Food[]} */
   const food = data ?? []
-  const userid = userdata?.user.id
+  const userid = userdata?.user?.id
   const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status,id").eq("uuid", userid).single()
-  const customertable = tabledata.status === "kosong"
+  const customertable = tabledata ? tabledata.status === "kosong" : true
   return (
     <>
       <div className="w-full flex flex-col gap-2 px-2 py-1 " >
@@ -48,7 +48,7 @@ export default async function Home() {
             <input placeholder="Search your foods" type="text" name="searchfood" id="searchfood" className="w-full pl-3 py-1 h-full bg-stone-100/15 border-orange-600 " />
           </label>
         </form>
-        {customertable &&
+        {customertable  &&
           <div className="w-[93%] self-center min-h-32 py-1 max-h-max bg-orange-200 px-2 flex flex-col gap-1 rounded-lg" >
             <div className={`${inter.className} px-4`} >
               <h1 className="text-[15px] Font-semibold " >Where should we bring your order</h1>
@@ -67,7 +67,7 @@ export default async function Home() {
           </div>
         }
       </div>
-      <Menucontainer table={tabledata.id} food={food} />
+      <Menucontainer table={tabledata?.id} food={food} />
     </>
   );
 }

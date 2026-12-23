@@ -11,9 +11,9 @@ export const metadata = {
 export default async function Layout({ children }) {
   const supabaseserver = await createClient()
   const { data } = await supabaseserver.auth.getUser()  
-  const userid = data?.user.id
+  const userid = data?.user?.id
   const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid).single()
-  const customerstatus = tabledata.status === "kosong"
+  const customerstatus = tabledata ? tabledata.status === "kosong" : true
   if (!customerstatus) {
     redirect("/")
   }

@@ -23,24 +23,21 @@ export const metadata = {
 export default async function RootLayout({ children }) {
   const supabaseserver = await createClient()
   const { data } = await supabaseserver.auth.getUser()
-  const userid = data?.user.id
+  const userid = data?.user?.id
   const { data: session } = await supabaseserver.auth.getSession()
-  // if (!session.session) {
-  //   redirect("/table")
-  // }
   const { data: user } = await supabaseserver.auth.getUser()
   const { data: admindata, error: adminerror } = await supabase
     .schema("devafood").schema("devafood").from("admin")
     .select("id")
-    .eq("uuid", user.user.id).single();
+    .eq("uuid", user?.user?.id).single();
   if (admindata) {
     redirect("/admin")
   }  
-  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid).single()  
-  const customerstatus = tabledata.status === "kosong"
+  const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid ? userid : "" ).single()  
+  const customerstatus = tabledata ? tabledata.status === "kosong" : true
   return (
     <main className="flex flex-col items-center w-full h-auto pb-18">
-      <Navbar tablenumber={tabledata.nomer_meja} customerstatus={customerstatus} session={session} logoutbutton={Logout}
+      <Navbar tablenumber={tabledata?.nomer_meja} customerstatus={customerstatus} session={session} logoutbutton={Logout}
         // text={tabledata.nomer_meja} 
         text={"tabledata.nomer_meja"}
       />

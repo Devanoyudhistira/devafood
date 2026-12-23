@@ -41,7 +41,7 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
     console.log(selectedtopping)
 
     const addfood = async () => {
-        const response = await fetch("http://localhost:3007/api/previewadd", {
+        const response = await fetch("http://localhost:3007/api/orderadd", {
             method: "POST",
             body: formdata,
         });

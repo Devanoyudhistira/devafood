@@ -24,7 +24,7 @@ export async function Login(prev, formdata) {
   console.log(tablestatus)
   const { error: updateerror, data: updatedata } = await supabase.schema("devafood")
     .from("meja")
-    .update({ status: "berisi",nama:"" })
+    .update({ status: "berisi",name })
     .eq("email_meja", email)
     .select("*");
 
