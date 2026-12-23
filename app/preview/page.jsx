@@ -22,8 +22,8 @@ export default async function Page() {
     const totalprice = data.reduce((acc, current) => { return acc + current.devafood.harga; }, 0) + topping.reduce((acc, current) => { return acc + current.topping_id.harga }, 0) 
     return (
         <main className={"w-full flex flex-col  " + jakarta.className} >
-            <Navbar tablenumber={table.nomer_meja} />
-            <Wrapper totalprice={totalprice} data={data} topping={topping} />
+            <Navbar name={table.name} count={data.length} tablenumber={table.nomer_meja} />
+            <Wrapper table={table.id} totalprice={totalprice} data={data} topping={topping} />
         </main>
     )
 }
