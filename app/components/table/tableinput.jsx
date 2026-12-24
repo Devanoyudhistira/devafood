@@ -2,24 +2,39 @@
 import { useActionState } from "react";
 import Orderadd from "../flashmessage/orderadd";
 import { useRouter } from "next/navigation";
+import { Instrument_Sans } from "next/font/google";
+import { Label } from "@/components/ui/label"
+import {
+    Field,
+    FieldContent,
+    FieldDescription,
+    FieldLabel,
+    FieldTitle,
+} from "@/components/ui/field"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { UtensilsCrossed } from "lucide-react";
+const Instrument = Instrument_Sans({ weight: "400" })
 
-export default function Tableinput({ color, textcolor ,text,nomor,kursi,loginact,email,password}) {
+export default function Tableinput({ color, textcolor, status, text, nomor, id, kursi, loginact, email, password }) {
     const router = useRouter()
-    const [state,logintable,pending] = useActionState(loginact,null)    
-    if(state?.code === 200){
+    const [state, logintable, pending] = useActionState(loginact, null)
+    if (state?.code === 200) {
         router.push("/")
     }
+    console.log(id)
     return (
-        <form action={logintable} className={`${color} px-2 overflow-hidden py-2 w-34 relative h-32 rounded-xl flex flex-col items-start justify-between`} >
-            <Orderadd error={state?.code !== 200} pending={pending} show={state?.message} message={state?.message} />
-            <h1 className={`text-2xl font-medium ${textcolor}`} > {text === "kosong" ? 'empty' : 'occupied'} </h1>
-            <div className="" >
-                <h3 className={`text-xl font-extrabold ${textcolor}`} > {nomor} </h3>
-                <p className={`text-xs font-bold ${textcolor}`} >{kursi} chair </p>
-            </div>
-            <input hidden type="text" name="email" id="email" value={email} />            
-            <input hidden type="text" name="password" id="password" value={password} />            
-            <button className="absolute bg-red-700 opacity-0 left-0 top-0 w-full h-full" type="submit"></button>
-        </form>
+
+        <FieldLabel className={`border-2 w-full px-0 py-0 border-orange-700 gap-0 bg-orange-100 has-disabled:bg-accent has-enabled:hover:bg-orange-200 has-disabled:hover:bg-gray-100 h-20 flex-row flex has-data-checked:bg-orange-500/60 hover:bg-orange-300`} htmlFor={id}>
+            <Field className={"gap-2"} orientation="horizontal">
+            <div className="size-max p-2 bg-orange-600 rounded-lg" > <UtensilsCrossed className="size-4" /> </div>
+                <FieldContent>
+                    <FieldTitle className={"font-semibold text-sm"} >Table {nomor} </FieldTitle>
+                    <FieldDescription className={"text-sm font-medium text-orange-900 capitalize"} >
+                        {status === "kosong" ? `${kursi} chair` : "Occupied"  } 
+                    </FieldDescription>
+                </FieldContent>
+                <RadioGroupItem className={""}  disabled={status === "berisi"} value={nomor} id={id} />
+            </Field>
+        </FieldLabel>
     )
 }

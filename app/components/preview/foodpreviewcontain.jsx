@@ -26,7 +26,7 @@ export default function Foodcontain({ data, deleteorder, tableid }) {
     const router = useRouter()
 
     async function purchasetocashier(params) {
-        const { data, error } = await supabase.from("recipient").insert({
+        const { data, error } = await supabase.schema("devafood").from("recipient").insert({
             meja: tableid,
             grossprice: allquantity.reduce((total, item, i) => { return (total + item.hargatopping + (item.harga * item.quantity)); }, 0),
             status: "waiting",

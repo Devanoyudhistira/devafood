@@ -15,7 +15,7 @@ export default async function layout({ children }) {
         redirect("/table")
     }
     const userid = data?.user.id
-    const { data: tabledata } = await supabase.from("meja").select("*").eq("uuid", userid).single()
+    const { data: tabledata } = await supabase.schema("devafood").from("meja").select("*").eq("uuid", userid).single()
     return (
         <>
             {children}

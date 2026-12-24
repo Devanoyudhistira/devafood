@@ -10,9 +10,9 @@ import { createClient } from "../supabase/server"
 export default async function Page() {
     const supabaseserver = await createClient()
     const {data:user} = await supabaseserver.auth.getUser()    
-    const {data:table} = await supabase.from("meja").select("*").eq("uuid",user.user.id).single()
+    const {data:table} = await supabase.schema("devafood").from("meja").select("*").eq("uuid",user.user.id).single()
     console.log(table)
-    const { data: recipient } = await supabase.from("recipient").select("*").eq("meja",table.id).order("created_at", { ascending: true })            
+    const { data: recipient } = await supabase.schema("devafood").from("recipient").select("*").eq("meja",table.id).order("created_at", { ascending: true })            
     console.log(recipient)
     return (
         <main className="w-screen flex flex-col items-center gap-5 pt-10 pb-24" >

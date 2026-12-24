@@ -7,7 +7,7 @@ export default function Toppinglist({data}) {
     const [toppingname,settopingname] = useState(null)
     useEffect(() => {
        async function fetchdata(){
-          const {data:foodtopping} = await supabase.from("toppings").select("nama").in("id",data)          
+          const {data:foodtopping} = await supabase.schema("devafood").from("toppings").select("nama").in("id",data)          
           console.log(foodtopping)
           settopingname(foodtopping)
         }

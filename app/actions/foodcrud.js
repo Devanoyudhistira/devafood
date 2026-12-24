@@ -76,7 +76,7 @@ export async function updatefood(id, prev, formdata) {
   const idtopping = formdata.getAll("toppingid");  
 
   const previmage = (
-    await supabase.from("food").select("gambar").eq("id", id).single()
+    await supabase.schema("devafood").from("food").select("gambar").eq("id", id).single()
   ).data;
 
   const { data:fooddata, error } = await supabase

@@ -4,11 +4,11 @@ import supabase from "../supabase/supabase";
 import { createClient } from "../supabase/server";
 
 export async function Updaterecipient(userid,Formdata) {
-  const {data,error} = await supabase.from("recipient").update({
+  const {data,error} = await supabase.schema("devafood").from("recipient").update({
     status:"done"
   }).eq("id",userid).select("id").single()
 
-  const {error:deleteerror} = await supabase.from("recipient").update({status:"done"}).eq("id",data.id)  
+  const {error:deleteerror} = await supabase.schema("devafood").from("recipient").update({status:"done"}).eq("id",data.id)  
   console.log(deleteerror)
   if (error) {
     return { code: 402, message: "gagal silahkan coba lagi" };

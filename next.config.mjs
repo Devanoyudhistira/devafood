@@ -1,6 +1,5 @@
 const nextConfig = {
   reactCompiler: true,
-  
 
   images: {
     remotePatterns: [
@@ -9,10 +8,15 @@ const nextConfig = {
         hostname: "bmqqribeuxnppfcxittg.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        pathname: "/**",
+      },
     ],
   },
 
-  experimental: {    
+  experimental: {
     serverActions: {
       bodySizeLimit: "10mb",
     },

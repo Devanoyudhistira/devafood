@@ -1,22 +1,63 @@
 "use client"
 
 import { useActionState, useState } from "react"
-import { BoxArrowLeft } from "react-bootstrap-icons"
-import * as motion from "motion/react-client"
 import Orderadd from "../flashmessage/orderadd"
 import Logoutprompt from "./logoutprompt"
+import { Bell } from "lucide-react"
+import {
+    Avatar,
+    AvatarBadge,
+    AvatarFallback,
+    AvatarImage,
+} from "@/components/ui/avatar"
+import { LocationEditIcon } from "lucide-react"
+import { Utensils } from "lucide-react"
+import { Motorbike } from "lucide-react"
+import { Receipt } from "lucide-react"
+import { ScrollText } from "lucide-react"
+import Link from "next/link"
+import { Button } from "../ui/button"
+import { ArrowLeft } from "lucide-react"
 
-export default function Navbar({ text, logoutbutton }) {
+export default function Navbar({ session, logoutbutton, tablenumber, customerstatus, link = false }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
-    const [showprompt,setshowprompt] = useState(false)
+    const [showprompt, setshowprompt] = useState(false)
+    const [dinelocation, setdinelocation] = useState(session)
 
-    return (<nav className="w-full px-3 h-15 flex items-center justify-between  " >
+    console.log(dinelocation)
+
+    return (<nav className="w-full px-3 py-2 h-15 flex items-center justify-between  " >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
-        <h1 className="text-2xl font-bold text-orange-700" > table {text || 1}</h1>        
-            <motion.button whileTap={{ scale:0.8 }} onClick={() => setshowprompt(true)} type="submit" className="flex items-center justify-center w-12 h-12 bg-orange-100 rounded-full " >
-                <BoxArrowLeft size={26} className="text-orange-600" />
-            </motion.button>   
-            <Logoutprompt loading={pending} logoutbutton={logoutaction} showcondition={showprompt} cancelbutton={()=> setshowprompt(false)} />     
+        <div className="flex gap-2 items-center" >
+            {link && <Button variant="" className={"bg-gray-500 px-2 py-1 rounded-md flex items-center justify-center"} >
+                <Link className="size-full flex items-center justify-center" href={"/"} >  <ArrowLeft className="size-4" /> </Link>
+            </Button>}
+            <div>
+                <div>
+                    {
+                        !customerstatus ?
+                            <h1 className="text-sm flex items-center gap-2 font-semibold" >
+                                {tablenumber ?
+                                    <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
+                                    :
+                                    <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
+                                }
+                            </h1>
+                            :
+                            <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
+                    }
+                </div>
+                {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
+            </div>
+        </div>
+        {!customerstatus && <Link href={"/preview"} >
+            <Avatar className="flex flex-col items-center justify-center size-10" >
+                <ScrollText className="text-orange-800" />
+                
+            </Avatar>
+        </Link>
+        }
+        <Logoutprompt loading={pending} logoutbutton={logoutaction} showcondition={showprompt} cancelbutton={() => setshowprompt(false)} />
     </nav>)
 }

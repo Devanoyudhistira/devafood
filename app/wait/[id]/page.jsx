@@ -9,9 +9,9 @@ export default async function page({ params }) {
     const { id } = await params
     const supabaseserver = await createClient()
     const { data: user } = await supabaseserver.auth.getUser()
-    const { data: table } = await supabase.from("meja").select("*").eq("uuid", user.user.id).single()
-    const { data } = await supabase.from("order").select("id,food(name,gambar,harga),quantity").eq("table", table.id).order("id", { ascending: true })
-    const { data: recipient } = await supabase.from("recipient").select("*").eq("id", id).single()
+    const { data: table } = await supabase.schema("devafood").from("meja").select("*").eq("uuid", user.user.id).single()
+    const { data } = await supabase.schema("devafood").from("order").select("id,food(name,gambar,harga),quantity").eq("table", table.id).order("id", { ascending: true })
+    const { data: recipient } = await supabase.schema("devafood").from("recipient").select("*").eq("id", id).single()
     console.log(data)
     return (<div className="flex flex-col pb-8 items-center" >
         <Waitsplash initialdata={recipient} />
