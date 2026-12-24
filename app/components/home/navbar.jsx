@@ -16,8 +16,10 @@ import { Motorbike } from "lucide-react"
 import { Receipt } from "lucide-react"
 import { ScrollText } from "lucide-react"
 import Link from "next/link"
+import { Button } from "../ui/button"
+import { ArrowLeft } from "lucide-react"
 
-export default function Navbar({ session, logoutbutton, tablenumber, customerstatus }) {
+export default function Navbar({ session, logoutbutton, tablenumber, customerstatus, link = false }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
     const [showprompt, setshowprompt] = useState(false)
@@ -27,27 +29,32 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
 
     return (<nav className="w-full px-3 py-2 h-15 flex items-center justify-between  " >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
-        <div>
+        <div className="flex gap-2 items-center" >
+            {link && <Button variant="" className={"bg-gray-500 px-2 py-1 rounded-md flex items-center justify-center"} >
+                <Link className="size-full flex items-center justify-center" href={"/"} >  <ArrowLeft className="size-4" /> </Link>
+            </Button>}
             <div>
-                {
-                    !customerstatus ?
-                        <h1 className="text-sm flex items-center gap-2 font-semibold" >
-                            { tablenumber ?
-                                <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
-                                :
-                                <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
-                            }
-                        </h1>
-                        :
-                        <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
-                }
+                <div>
+                    {
+                        !customerstatus ?
+                            <h1 className="text-sm flex items-center gap-2 font-semibold" >
+                                {tablenumber ?
+                                    <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
+                                    :
+                                    <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
+                                }
+                            </h1>
+                            :
+                            <h1 className="text-sm flex items-center gap-2 font-semibold" > <LocationEditIcon className="size-4" /> no table and no address</h1>
+                    }
+                </div>
+                {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
             </div>
-            {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
         </div>
         {!customerstatus && <Link href={"/preview"} >
             <Avatar className="flex flex-col items-center justify-center size-10" >
                 <ScrollText className="text-orange-800" />
-                <AvatarBadge className="bg-red-500 animate-pulse" >  </AvatarBadge>
+                
             </Avatar>
         </Link>
         }

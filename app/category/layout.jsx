@@ -7,11 +7,12 @@ import { Button } from "../components/ui/button";
 import { Utensils } from "lucide-react";
 import { MapPin } from "lucide-react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import Buttonlink from "../components/category/button_link";
 
-const inter = Inter({weight:"600"})
-const jakarta = Plus_Jakarta_Sans({weight:"600"})
+const inter = Inter({ weight: "600" })
+const jakarta = Plus_Jakarta_Sans({ weight: "600" })
 
-export default async function Layout({ children }) {
+export default async function Layout({ children, }) {
     const supabaseserver = await createClient()
     const { data } = await supabaseserver.auth.getUser()
     const userid = data?.user.id
@@ -31,7 +32,7 @@ export default async function Layout({ children }) {
     const customerstatus = tabledata.status === "kosong"
     return (
         <div>
-            <Navbar tablenumber={tabledata.nomer_meja} customerstatus={customerstatus} session={session} logoutbutton={Logout} />
+            <Navbar link={true} tablenumber={tabledata.nomer_meja} customerstatus={customerstatus} session={session} logoutbutton={Logout} />
             {customerstatus &&
                 <div className="w-[93%] self-center min-h-32 py-1 max-h-max bg-orange-200 px-2 flex flex-col gap-1 rounded-lg" >
                     <div className={`${inter.className} px-4`} >
@@ -50,6 +51,7 @@ export default async function Layout({ children }) {
                     </div>
                 </div>
             }
+
             {children}
         </div>
     )
