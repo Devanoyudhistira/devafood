@@ -6,10 +6,14 @@ import convertToMoney from "@/app/function/convert"
 import Quantitybutton from "./quantity"
 import supabase from "@/app/supabase/supabase"
 import { useEffect, useRef, useState } from "react"
+import { Button } from "../ui/button"
+import { Trash2 } from "lucide-react"
+import { useRouter } from "next/navigation"
 
 export default function Previewcard({ foodname, image, foodprice, toppinglist, id, oriquantity, setprice, price }) {
 
 
+    const router = useRouter()
     const [quantity, setquantity] = useState(oriquantity)
     const timeoutRef = useRef(null);
     function handleQuantityChange(value, plus) {
@@ -32,6 +36,12 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
         }
     }
 
+    const deletepreview = async (id) => {
+        const {error} = await supabase.schema("devafood").from("preview").delete().eq("id",id)
+        console.log(error)
+        router.push("/preview")
+    }
+
     useEffect(() => {
         return () => {
             if (timeoutRef.current) {
@@ -43,7 +53,7 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
 
     const toppingprice = toppinglist.filter(e => id === e.order_id).reduce((acc, current) => { return acc + current.topping_id.harga }, 0)
     console.log(foodprice + toppingprice)
-    return <div className="flex w-[93%] gap-2  justify-between border border-border px-2 py-3 shadow-accent-foreground shadow-2xs rounded-lg" >
+    return <div className="flex w-[93%] gap-2  justify-between items-start border border-border px-2 py-3 shadow-accent-foreground shadow-2xs rounded-lg" >
         <Image alt="hh" src={image ? `https://bmqqribeuxnppfcxittg.supabase.co/storage/v1/object/public/devafood/${image}` : "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600"} width={300} height={300} className="size-20 object-cover object-center rounded-lg" />
         <div className="flex w-full h-max items-center justify-between" >
             <div>
@@ -56,8 +66,10 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
                 <Quantitybutton addquantity={() => handleQuantityChange(quantity + 1, true)}
                     reducequantity={() => handleQuantityChange(quantity - 1, false)} number={quantity} />
             </div>
-            <h2 className="text-lg font-bold" > {convertToMoney(quantity * (foodprice + toppingprice))} </h2>
         </div>
-
+        <div className=" flex flex-col justify-between " >
+            <h2 className="text-lg font-bold text-orange-600" > {convertToMoney(quantity * (foodprice + toppingprice))} </h2>
+            <Button onClick={() => deletepreview(id)} size="icon-sm" variant="outline" className={`bg-orange-300 rounded-md mt-6`} > <Trash2 className="size-4" /> </Button>
+        </div>
     </div>
 }
