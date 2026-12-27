@@ -13,6 +13,7 @@ import Wrapper from "../components/preview/wrapper";
 const jakarta = Plus_Jakarta_Sans({ weight: "500" })
 
 export default async function Page() {
+
     const supabaseserver = await createClient()
     const { data: user } = await supabaseserver.auth.getUser()
     const { data: table } = await supabase.schema("devafood").from("meja").select("*").eq("uuid", user.user.id).single()
@@ -21,8 +22,7 @@ export default async function Page() {
     console.log(topping)
     const totalprice = data.reduce((acc, current) => { return acc + current.devafood.harga; }, 0) + topping.reduce((acc, current) => { return acc + current.topping_id.harga }, 0) 
     return (
-        <main className={"w-full flex flex-col  " + jakarta.className} >
-            <Navbar name={table.name} count={data.length} tablenumber={table.nomer_meja} />
+        <main className={"w-full flex flex-col  " + jakarta.className} >            
             <Wrapper table={table.id} totalprice={totalprice} data={data} topping={topping} />
         </main>
     )

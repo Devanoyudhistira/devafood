@@ -52,11 +52,7 @@ export default function Wrapper({ data, topping, table }) {
 
     return <div className="flex flex-col " >
         <Toaster/>
-        <div className="flex flex-col gap-2 mt-4" >
-            <div className="w-full px-2 flex justify-between items-center" >
-                <h1 className="text-lg font-bold" >Food you order</h1>
-                <Link href={"/"} > <Button variant="outline" size="sm" className={`text-sm font-medium`} > + Add more </Button> </Link>
-            </div>
+        <div className="flex flex-col gap-2 mt-4" >          
             <div className="flex flex-col gap-2 items-center" >
                 {data.map(e =>
                     <Previewcard setprice={setprice} price={price} oriquantity={e.quantity} key={e.id} id={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />

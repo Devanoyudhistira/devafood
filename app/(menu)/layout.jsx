@@ -36,7 +36,7 @@ export default async function RootLayout({ children }) {
   const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status").eq("uuid", userid ? userid : "" ).single()  
   const customerstatus = tabledata ? tabledata.status === "kosong" : true
   return (
-    <main className="flex flex-col items-center w-full h-auto pb-18">
+    <main className="flex flex-col  items-center w-full h-auto pb-18">
       <Navbar tablenumber={tabledata?.nomer_meja} customerstatus={customerstatus} session={session} logoutbutton={Logout}
         // text={tabledata.nomer_meja} 
         text={"tabledata.nomer_meja"}

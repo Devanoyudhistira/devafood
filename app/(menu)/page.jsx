@@ -29,6 +29,10 @@ const jakarta = Plus_Jakarta_Sans({})
 
 
 export default async function Home() {
+
+    // await new Promise((resolve) => setTimeout(resolve, 20000));
+
+  
   const supabaseserver = await createClient()
   const { data } = await supabase.schema("devafood").from("food").select("*")
   const { data: userdata } = await supabaseserver.auth.getUser()
@@ -48,7 +52,7 @@ export default async function Home() {
             <input placeholder="Search your foods" type="text" name="searchfood" id="searchfood" className="w-full pl-3 py-1 h-full bg-stone-100/15 border-orange-600 " />
           </label>
         </form>
-        {customertable  &&
+        {customertable &&
           <div className="w-[93%] self-center min-h-32 py-1 max-h-max bg-orange-200 px-2 flex flex-col gap-1 rounded-lg" >
             <div className={`${inter.className} px-4`} >
               <h1 className="text-[15px] Font-semibold " >Where should we bring your order</h1>
