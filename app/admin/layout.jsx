@@ -16,9 +16,9 @@ export default async function Layoutadmin({ children }) {
         .from("admin")
         .select("id")
         .eq("uuid", user?.user?.id).single();
-    if (!admindata) {
-        redirect("/")
-    }
+    // if (!admindata) {
+    //     redirect("/")
+    // }
     return (
         <div className="w-max h-max pb-40 " >
             <nav className="w-screen h-13 px-2 flex justify-between items-center  border-b border-orange-950 gap-4" >

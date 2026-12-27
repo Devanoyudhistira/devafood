@@ -5,6 +5,7 @@ import Previewcard from "./previewcard";
 import Totalprice from "./totalprice";
 import { useState } from "react";
 import supabase from "@/app/supabase/supabase";
+import { Toaster } from "../ui/toast";
 
 export default function Wrapper({ data, topping, table }) {
 
@@ -50,6 +51,7 @@ export default function Wrapper({ data, topping, table }) {
     const [price, setprice] = useState(dataprice.length > 0 ? dataprice.reduce((e, t) => e + t) : [])
 
     return <div className="flex flex-col " >
+        <Toaster/>
         <div className="flex flex-col gap-2 mt-4" >
             <div className="w-full px-2 flex justify-between items-center" >
                 <h1 className="text-lg font-bold" >Food you order</h1>

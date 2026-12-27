@@ -5,6 +5,7 @@ import supabase from "../supabase/supabase"
 import { Plus } from "react-bootstrap-icons"
 import { ForkKnife } from "react-bootstrap-icons"
 import { deletefood } from "../actions/foodcrud"
+import Toppick from "../components/home/top_pick"
 
 export default async function page() {
     const { data: food } = await supabase.schema("devafood").from("food").select("*")
@@ -20,7 +21,7 @@ export default async function page() {
             </div>
             <main className="w-full py-4 justify-center grid grid-cols-1 lg:grid-cols-3 gap-4 items-center" >
                 {food.map(e =>
-                    <Foodcard key={e.id} deleteact={deletefood.bind(null,e.id)} foodid={e.id} harga={e.harga} nama={e.name} desc={e.description} image={e.gambar} />
+                   <Toppick adminpage={true} key={e.id} name={e.name} harga={e.harga} image={e.gambar} />
                 )}
             </main>
         </div>
