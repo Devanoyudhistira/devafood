@@ -9,11 +9,14 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "../ui/button"
 import { Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
+import { Spinner } from "../ui/spinner"
+import { toast } from "../ui/toast"
 
 export default function Previewcard({ foodname, image, foodprice, toppinglist, id, oriquantity, setprice, price }) {
 
     const router = useRouter()
     const [quantity, setquantity] = useState(oriquantity)
+    const [loading, setloading] = useState(false)
     const timeoutRef = useRef(null);
     function handleQuantityChange(value, plus) {
         const newQuantity = Math.max(1, value);
@@ -36,8 +39,17 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
     }
 
     const deletepreview = async (id) => {
-        const { data, error } = await supabase.schema("devafood").from("preview").delete().eq("id", id).select("quantity").single()
-        setprice(price - ((foodprice + toppingprice) * data.quantity))
+        setloading(true)
+        try {
+            const { data, error } = await supabase.schema("devafood").from("preview").delete().eq("id", id).select("quantity").single()
+            setprice(price - ((foodprice + toppingprice) * data.quantity))
+            toast.add({ type: "success", description: "food succesfully deleted" })
+        } catch (error) {
+            throw new error("Failed to delete food")
+            toast.add({ type: "error", description: "failed to delete food" })
+        } finally {
+            setloading(false)
+        }
         router.refresh()
     }
 
@@ -67,7 +79,8 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
         </div>
         <div className=" flex flex-col justify-between " >
             <h2 className="text-lg font-bold text-orange-600" > {convertToMoney(quantity * (foodprice + toppingprice))} </h2>
-            <Button onClick={() => deletepreview(id)} size="icon-sm" variant="outline" className={`bg-orange-300 rounded-md mt-6`} > <Trash2 className="size-4" /> </Button>
+            <Button onClick={() => deletepreview(id)} disabled={loading} size="icon-sm" variant="outline" className={`bg-orange-300 disabled:bg-black disabled:text-orange-600 rounded-md mt-6`} >
+                {loading ? <Spinner className={`size-4`} /> : <Trash2 className="size-4" />}  </Button>
         </div>
     </div>
 }

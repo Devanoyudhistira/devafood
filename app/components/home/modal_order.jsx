@@ -79,7 +79,7 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
                 </div>
             </div>
             <DrawerFooter>
-                <Button disable={isPending} onClick={addfood} className={`text-orange-700 capitalize bg-orange-300`} >
+                <Button disabled={isPending} onClick={addfood} className={`text-orange-700 capitalize bg-orange-300`} >
                     {isPending ? <span className="flex items-center gap-2" > <Spinner /> Loading </span> : "Order food"}
                 </Button>
             </DrawerFooter>
