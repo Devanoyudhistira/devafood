@@ -15,10 +15,10 @@ export default async function Menucontainer({ food ,table}) {
   return (
     <div className={`w-full px-3 mt-4 flex flex-col  gap-y-6 gap-x-2 pb-10 ${jakarta.className}`} >
       <div>
-        <h1 className={`text-xl capitalize font-semibold ${alatsi.className}`} > Top Picks on the table </h1>
+        <h1 className={`text-2xl text-orange-400 capitalize font-semibold ${alatsi.className}`} > Top Picks on the table </h1>
         <div className="flex items-center gap-6 pb-2 overflow-x-auto mt-2" >
           {food.slice(0, 3).map(e =>
-            <Toppick key={e.id} harga={e.harga} name={e.name} image={e.gambar ? e.gambar.trimEnd() : null} />
+            <Toppick key={e.id} id={e.id} harga={e.harga} topping={data} name={e.name} image={e.gambar ? e.gambar.trimEnd() : null} />
           )}
         </div>
       </div>
