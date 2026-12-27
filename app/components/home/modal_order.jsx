@@ -20,7 +20,7 @@ import { useState } from "react"
 
 
 export default function Modal_order({ open, setOpen, topping, id, table }) {
-
+    const url = process.env.NEXT_PUBLIC_URL
     const [selectedtopping, setsellectedtopping] = useState([])
     const formdata = new FormData();
     selectedtopping.forEach((id) => {
@@ -41,12 +41,12 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
     console.log(selectedtopping)
 
     const addfood = async () => {
-        const response = await fetch("http://localhost:3007/api/orderadd", {
+
+        const response = await fetch(url + "api/orderadd", {
             method: "POST",
             body: formdata,
         });
         setsellectedtopping([])
-
     }
     return <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
         <DrawerContent>
