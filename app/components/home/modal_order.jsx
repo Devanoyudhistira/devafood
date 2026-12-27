@@ -14,7 +14,9 @@ import {
 import { RadioGroup } from "@/components/ui/radio-group"
 import Toppingradio from "./topping_radio"
 import convertToMoney from "@/app/function/convert"
-import { useState } from "react"
+import { useState, useTransition } from "react"
+import { Spinner } from "../ui/spinner"
+import { toast, Toaster } from "../ui/toast"
 
 
 
@@ -22,6 +24,8 @@ import { useState } from "react"
 export default function Modal_order({ open, setOpen, topping, id, table }) {
     const url = process.env.NEXT_PUBLIC_URL
     const [selectedtopping, setsellectedtopping] = useState([])
+
+    const [isPending, setispending] = useState(false);
     const formdata = new FormData();
     selectedtopping.forEach((id) => {
         formdata.append("topping", id);
@@ -41,15 +45,26 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
     console.log(selectedtopping)
 
     const addfood = async () => {
+        setispending(true);
 
-        const response = await fetch(url + "api/orderadd", {
-            method: "POST",
-            body: formdata,
-        });
-        setsellectedtopping([])
-    }
+        try {
+            const response = await fetch(url + "api/orderadd", {
+                method: "POST",
+                body: formdata,
+            });
+            if (!response.ok) throw new Error("Failed to add food");
+            setsellectedtopping([]);
+            toast.add({ type: "success", description: "food added to the order" })
+        } catch (error) {
+            toast.add({ type: "error", description: "Please try again" })
+        } finally {
+            setispending(false);
+        }
+    };
+
     return <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
         <DrawerContent>
+            <Toaster />
             <DrawerHeader>
                 <DrawerTitle className={`text-lg text-orange-500 font-semibold`} >confirm your order</DrawerTitle>
                 <DrawerDescription className={`text-sm -mt-2 `} >Choose the topping</DrawerDescription>
@@ -64,7 +79,9 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
                 </div>
             </div>
             <DrawerFooter>
-                <Button onClick={addfood} className={`text-orange-700 capitalize bg-orange-300`} >Order food</Button>
+                <Button disable={isPending} onClick={addfood} className={`text-orange-700 capitalize bg-orange-300`} >
+                    {isPending ? <span className="flex items-center gap-2" > <Spinner /> Loading </span> : "Order food"}
+                </Button>
             </DrawerFooter>
         </DrawerContent>
     </Drawer>
