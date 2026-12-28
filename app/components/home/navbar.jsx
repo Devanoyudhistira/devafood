@@ -18,14 +18,16 @@ import { ScrollText } from "lucide-react"
 import Link from "next/link"
 import { Button } from "../ui/button"
 import { ArrowLeft } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 export default function Navbar({ session, logoutbutton, tablenumber, customerstatus, link = false }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
     const [showprompt, setshowprompt] = useState(false)
     const [dinelocation, setdinelocation] = useState(session)
+    const path = usePathname()
 
-    console.log(dinelocation)
+    const url = path.split("/")
 
     return (<nav className="w-full px-3 py-2 h-15 flex items-center justify-between  " >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
@@ -51,10 +53,9 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
                 {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
             </div>
         </div>
-        {!customerstatus && <Link href={"/preview"} >
+        {!customerstatus && <Link href={url.includes("preview") ? "/" : "/preview" } >
             <Avatar className="flex flex-col items-center justify-center size-10" >
-                <ScrollText className="text-orange-800" />
-                
+                {url.includes("preview") ? <Utensils className="text-orange-800" /> : <ScrollText className="text-orange-800" />}
             </Avatar>
         </Link>
         }
