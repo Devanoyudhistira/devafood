@@ -22,7 +22,7 @@ export default async function layout({ children }) {
     const { data: name } = await supabase.schema("devafood").from("preview").select("id").eq("table", tabledata.id).order("id", { ascending: true })
     return (
         <>
-            <Navbar name={tabledata.name} count={name.length} tablenumber={tabledata.nomer_meja} />
+            <Navbar link={true} name={tabledata.name} count={name.length} tablenumber={tabledata.nomer_meja} />
             <div className="w-full px-2 flex justify-between items-center " >
                 <h1 className="text-lg font-bold" >Food you order</h1>
                 <Link href={"/"} > <Button variant="outline" size="sm" className={`text-sm font-medium`} > + Add more </Button> </Link>
