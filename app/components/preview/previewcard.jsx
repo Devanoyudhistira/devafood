@@ -33,8 +33,11 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
             const { error } = await supabase.rpc("increment_quantity", { food_id: id, ammount: newQuantity })
             console.log(error)
         }, 700);
-        if (value > 1) {
-            setprice(plus ? price + (foodprice + toppingprice) : price - (foodprice + toppingprice))
+        if (plus) {
+            setprice(price + (foodprice + toppingprice))
+        }
+        else {
+            setprice(price - (foodprice + toppingprice))
         }
     }
 

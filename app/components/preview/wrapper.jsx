@@ -64,7 +64,7 @@ export default function Wrapper({ data, topping, table }) {
             </div>
         </div>
         <Totalprice price={price} />
-        { data.lenght >= 1 && <Button onClick={addorder} disabled={loading} variant="default" size="sm" className={`bg-orange-500 disabled:bg-orange-900 font-bold text-sm `} >{loading ? <span className="flex items-center gap-2" >
+        { data.length >= 1 && <Button onClick={addorder} disabled={loading} variant="default" size="sm" className={`bg-orange-500 disabled:bg-orange-900 font-bold text-sm `} >{loading ? <span className="flex items-center gap-2" >
            Loading <Spinner/>
         </span> : <span> Place order </span>
         }   </Button>}
