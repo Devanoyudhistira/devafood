@@ -5,7 +5,7 @@ export default function Drawerdetail({ table, foodarray, topping, open, setOpen,
     const getToppings = (orderId) => {
         return topping.filter(t => t.order_id === orderId)
     }
-    console.log(foodarray.map(e => e))
+    // console.log(foodarray.map(e => e))
     return <Drawer>
         <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
             <DrawerContent>

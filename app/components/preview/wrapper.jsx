@@ -59,13 +59,13 @@ export default function Wrapper({ data, topping, table }) {
         <div className="flex flex-col gap-2 mt-4" >
             <div className="flex flex-col gap-2 items-center" >
                 {data.map(e =>
-                    <Previewcard setprice={setprice} price={price} oriquantity={e.quantity} key={e.id} id={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />
+                    <Previewcard setprice={setprice} price={Math.max(1, price)} oriquantity={e.quantity} key={e.id} id={e.id} foodname={e.devafood.name} image={e.devafood.gambar} toppinglist={topping} foodprice={e.devafood.harga} />
                 )}
             </div>
         </div>
-        <Totalprice price={price} />
-        { data.length >= 1 && <Button onClick={addorder} disabled={loading} variant="default" size="sm" className={`bg-orange-500 disabled:bg-orange-900 font-bold text-sm `} >{loading ? <span className="flex items-center gap-2" >
-           Loading <Spinner/>
+        <Totalprice price={Math.max(1, price)} />
+        {data.length >= 1 && <Button onClick={addorder} disabled={loading} variant="default" size="sm" className={`bg-orange-500 disabled:bg-orange-900 font-bold text-sm `} >{loading ? <span className="flex items-center gap-2" >
+            Loading <Spinner />
         </span> : <span> Place order </span>
         }   </Button>}
     </div>

@@ -13,6 +13,7 @@ import { Spinner } from "../ui/spinner"
 import { toast } from "../ui/toast"
 
 export default function Previewcard({ foodname, image, foodprice, toppinglist, id, oriquantity, setprice, price }) {
+    console.log(foodprice)
 
     const router = useRouter()
     const [quantity, setquantity] = useState(oriquantity)
@@ -37,7 +38,7 @@ export default function Previewcard({ foodname, image, foodprice, toppinglist, i
             setprice(price + (foodprice + toppingprice))
         }
         else {
-            setprice(price - (foodprice + toppingprice))
+            quantity > 1 && setprice(price - (foodprice + toppingprice))
         }
     }
 
