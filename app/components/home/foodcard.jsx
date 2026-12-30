@@ -20,6 +20,7 @@ export default function Foodcard({ nama, harga, image, desc, id, addorder, toppi
 
     const [state, orderact, pending] = useActionState(addorder, null)
     const [foodOrder, setfoodOrder] = useState(false)
+    // console.log(table)
     
 
     const toppinglist = topping.filter(e => e.makanan === id)    

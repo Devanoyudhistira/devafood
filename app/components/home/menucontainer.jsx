@@ -12,6 +12,7 @@ const alatsi = Alatsi({ weight: "400" })
 const jakarta = Plus_Jakarta_Sans()
 
 export default function Menucontainer({ food, table, searchtrue,data }) {
+  console.log(table)
   return (
     <div className={`w-full px-3 mt-4 flex flex-col  gap-y-2 gap-x-2 pb-10 ${jakarta.className}`} >
       <div>

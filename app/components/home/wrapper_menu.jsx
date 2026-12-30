@@ -25,7 +25,6 @@ export default function WrapperMenu({ tabledata, food, searchquery, customertabl
             router.push(`?searchquery=${encodeURIComponent(foodname)}`);
         });
     }
-    console.log(foodname)
     return <>
         <div className="w-full flex flex-col gap-2 px-2 py-1 " >
             <Searchgroup issearching={searchquery} searchfunc={searchfood} namechange={setfoodname} />
@@ -52,6 +51,6 @@ export default function WrapperMenu({ tabledata, food, searchquery, customertabl
         {pending ? <div className="h-full flex flex-col items-center justify-center" >            
             <Spinner className={`size-20`} />
             <h1 className="text-2xl" > searching your food </h1>
-        </div> : <Menucontainer data={topping} searchtrue={searchquery} table={tabledata?.id} food={food} />}
+        </div> : <Menucontainer data={topping} searchtrue={searchquery} table={tabledata} food={food} />}
     </>
 }

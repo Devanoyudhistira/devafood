@@ -33,6 +33,7 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
     formdata.append("id", id)
     formdata.append("table", table)
     formdata.append("quantity", 1)
+    // console.log(table)
 
 
     const checkEvent = (e) => {
@@ -42,7 +43,7 @@ export default function Modal_order({ open, setOpen, topping, id, table }) {
         }
         setsellectedtopping(prev => [...prev, e])
     }
-    console.log(selectedtopping)
+    // console.log(selectedtopping)
 
     const addfood = async () => {
         setispending(true);

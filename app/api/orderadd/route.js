@@ -8,6 +8,7 @@ export async function POST(request) {
   const table = formdata.get("table");
   const quantity = formdata.get("quantity");
 
+  console.log(id);
   const { data, error } = await supabase
     .schema("devafood")
     .from("preview")
@@ -20,6 +21,7 @@ export async function POST(request) {
     .single();
 
   console.log(data);
+  console.log(error);
 
   const insertData = topping.map((topping_id) => ({
     order_id: data.id,
