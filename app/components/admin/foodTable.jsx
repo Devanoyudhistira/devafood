@@ -5,40 +5,65 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ".
 import { Badge } from "../ui/badge"
 import { Button } from "../ui/button"
 import { Trash2 } from "lucide-react"
+import Link from "next/link"
+import supabase from "@/app/supabase/supabase"
+import { toast, Toaster } from "../ui/toast"
+import { useRouter } from "next/navigation"
+import { useTransition } from "react"
+import { Spinner } from "../ui/spinner"
+import { Pen } from "lucide-react"
 
 export default function FoodTable({ data }) {
-    return <Table className="w-screen">
-        <TableHeader>
-            <TableRow>
-                <TableHead className={`w-30`} >Dish</TableHead>
-                <TableHead className={`w-10`} >Category</TableHead>
-                <TableHead className={`w-10`} >Price</TableHead>
-                <TableHead className={`w-7`} >Status</TableHead>
-                <TableHead className={`w-12`} >Action</TableHead>
-            </TableRow>
-        </TableHeader>
-
-        <TableBody>
-            {data.map(e =>
-                <TableRow key={e.id}>
-                    <TableCell>{e.name}</TableCell>
-                    <TableCell>
-                        <Badge variant="outline" className={`capitalize font-semibold`}>{e.jenis}</Badge>
-                    </TableCell>
-                    <TableCell className={`font-bold text-orange-500`} >{convertToMoney(e.harga)}</TableCell>
-                    <TableCell>
-                        <Badge variant="outline" className={`text-sm font-medium bg-orange-300`} >{e.status}</Badge>
-                    </TableCell>
-                    <TableCell>
-                        <div className="flex items-center gap-2">
-                            <Button variant="outline">Update</Button>
-                            <Button variant="destructive" size="icon-sm">
-                                <Trash2 />
-                            </Button>
-                        </div>
-                    </TableCell>
+    const router = useRouter()
+    const [pending, deletetransition] = useTransition()
+    const deletedata = async (id) => {
+        const { data, error: deleteerror } = await supabase.schema("devafood").from("food").delete().eq("id", id).select("name").single()
+        if (deleteerror) {
+            throw new Error("")
+        }
+        deletetransition(() =>
+            router.push("/admin")
+        )
+        return data.name
+    }
+    const deletefunction = async (id) => toast.promise(deletedata(id), { error: "delete failed", loading: "loading...", success: (data) => `${data} succesfully deleted` })
+    return <div>
+        <Toaster />
+        <Table className="w-full ">
+            <TableHeader>
+                <TableRow>
+                    <TableHead className={`w-30`} >Dish</TableHead>
+                    <TableHead className={`w-10`} >Category</TableHead>
+                    <TableHead className={`w-10`} >Price</TableHead>
+                    <TableHead className={`w-7`} >Status</TableHead>
+                    <TableHead className={`w-12`} >Action</TableHead>
                 </TableRow>
-            )}
-        </TableBody>
-    </Table>
+            </TableHeader>
+
+            <TableBody>
+                {data.map(e =>
+                    <TableRow key={e.id}>
+                        <TableCell>{e.name}</TableCell>
+                        <TableCell>
+                            <Badge variant="outline" className={`capitalize font-semibold`}>{e.jenis}</Badge>
+                        </TableCell>
+                        <TableCell className={`font-bold text-orange-500`} >{convertToMoney(e.harga)}</TableCell>
+                        <TableCell>
+                            <Badge variant="outline" className={`text-sm font-medium bg-orange-300`} >{e.status}</Badge>
+                        </TableCell>
+                        <TableCell  >
+                            <div className="flex items-center gap-2">
+                                <Link href={"admin/update/" + e.id} >
+                                    <Button className={`rounded-md flex items-center gap-1 bg-orange-100 text-orange-600`} variant="outline"> Update <Pen className="size-4" /> </Button>
+                                </Link>
+                                <Button disabled={pending} onClick={() => deletefunction(e.id)} className={`rounded-md`} variant="destructive" size="icon-sm">
+                                    {pending ? <Spinner /> : <Trash2 />}
+                                </Button>
+                            </div>
+                        </TableCell>
+                    </TableRow>
+                )}
+            </TableBody>
+        </Table>
+    </div>
 }

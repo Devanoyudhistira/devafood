@@ -21,7 +21,7 @@ export default async function page() {
                     </button>
                 </Link>
             </div>
-            <main className="w-full py-4 justify-center grid grid-cols-3 lg:grid-cols-3 gap-4 items-center" >
+            <main className="w-full py-4 items-center" >
                 {/* {food.map(e =>
                     <Toppick topping={topping} adminpage={true} key={e.id} name={e.name} harga={e.harga} image={e.gambar} />
                 )} */}
