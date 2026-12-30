@@ -20,7 +20,7 @@ import { Button } from "../ui/button"
 import { ArrowLeft } from "lucide-react"
 import { usePathname } from "next/navigation"
 
-export default function Navbar({ session, logoutbutton, tablenumber, customerstatus, link = false }) {
+export default function Navbar({ session, logoutbutton, tablenumber, customerstatus, link = false, name }) {
 
     const [state, logoutaction, pending] = useActionState(logoutbutton, null)
     const [showprompt, setshowprompt] = useState(false)
@@ -41,7 +41,11 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
                         !customerstatus ?
                             <h1 className="text-sm flex items-center gap-2 font-semibold" >
                                 {tablenumber ?
-                                    <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in</span>
+                                    <span className="text-orange-700 font-medium uppercase flex gap-0.5 items-center" ><Utensils className="size-3" />  dine in |
+                                        <span className="capitalize font-semibold" >
+                                            {name}
+                                        </span>
+                                    </span>
                                     :
                                     <span className="text-orange-500 font-medium uppercase flex gap-0.5 items-center "> <Motorbike className="size-3" /> take away</span>
                                 }
@@ -53,7 +57,7 @@ export default function Navbar({ session, logoutbutton, tablenumber, customersta
                 {tablenumber && !customerstatus ? <h1 className="text-sm font-semibold text-orange-500" > table {tablenumber} </h1> : <h1 className="text-sm font-semibold text-orange-500" >set your table or address</h1>}
             </div>
         </div>
-        {!customerstatus && <Link href={url.includes("preview") ? "/" : "/preview" } >
+        {!customerstatus && <Link href={url.includes("preview") ? "/" : "/preview"} >
             <Avatar className="flex flex-col items-center justify-center size-10" >
                 {url.includes("preview") ? <Utensils className="text-orange-800" /> : <ScrollText className="text-orange-800" />}
             </Avatar>

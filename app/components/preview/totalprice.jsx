@@ -13,7 +13,7 @@ export default function Totalprice({ price }) {
                 </div>
                 <h1 className="font-semibold text-lg" > you not choose any food yet </h1>
                 <Link href={"/"} >
-                    <Button variant="outline" className={`bg-orange-500 capitalize font-semibold`} size="lg" > add food  </Button>
+                    <Button variant="outline" className={`bg-orange-500 capitalize font-semibold`} size="lg" > Order your food  </Button>
                 </Link>
             </div> :
                 <>
