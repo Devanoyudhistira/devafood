@@ -3,7 +3,7 @@ import Foodcard from "./foodcard";
 import Link from "next/link";
 
 const jakarta = Plus_Jakarta_Sans()
-export default function Menuallcontainer({ category, food, addorder, topping, table, searchtrue = false }) {
+export default function Menuallcontainer({ category, food, addorder, topping, table, searchtrue = false, customertable }) {
     return <div className="gap-4 mt-2 flex flex-col" >
 
         <div className="w-full items-center flex justify-between px-1" >
@@ -16,6 +16,7 @@ export default function Menuallcontainer({ category, food, addorder, topping, ta
                 : food.filter(e => e.jenis == category).slice(0, 3)
             ).map(e => (
                 <Foodcard
+                    customertable={customertable}
                     topping={topping}
                     table={table}
                     addorder={addorder}

@@ -15,7 +15,8 @@ import { Spinner } from "../ui/spinner"
 const jakarta = Plus_Jakarta_Sans({ weight: "400" })
 const inter = Inter({ weight: "400" })
 
-export default function WrapperMenu({ tabledata, food, searchquery, customertable, topping }) {    
+export default function WrapperMenu({ tabledata, food, searchquery, customertable, topping }) {
+    console.log(customertable)    
     const [foodname, setfoodname] = useState("")
     const router = useRouter()
     const [pending, starttransition] = useTransition()
@@ -51,6 +52,6 @@ export default function WrapperMenu({ tabledata, food, searchquery, customertabl
         {pending ? <div className="h-full flex flex-col items-center justify-center" >            
             <Spinner className={`size-20`} />
             <h1 className="text-2xl" > searching your food </h1>
-        </div> : <Menucontainer data={topping} searchtrue={searchquery} table={tabledata} food={food} />}
+        </div> : <Menucontainer customertable={customertable} data={topping} searchtrue={searchquery} table={tabledata} food={food} />}
     </>
 }

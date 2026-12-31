@@ -16,14 +16,14 @@ import { Badge } from "@/components/ui/badge"
 
 const jakarta = Plus_Jakarta_Sans()
 
-export default function Foodcard({ nama, harga, image, desc, id, addorder, topping,table }) {
+export default function Foodcard({ nama, harga, image, desc, id, addorder, topping, table, customertable }) {
 
     const [state, orderact, pending] = useActionState(addorder, null)
     const [foodOrder, setfoodOrder] = useState(false)
     // console.log(table)
-    
 
-    const toppinglist = topping.filter(e => e.makanan === id)    
+
+    const toppinglist = topping.filter(e => e.makanan === id)
 
     return (<div className={`w-full h-34 font-${jakarta.className} bg-white px-2 py-1 flex gap-2 items-center rounded-2xl overflow-hidden shadow-xs shadow-gray-700/30 relative`} >
         <Orderadd error={state?.code !== 200} pending={pending} message={state?.message} show={state?.code === 200} />
@@ -39,7 +39,7 @@ export default function Foodcard({ nama, harga, image, desc, id, addorder, toppi
             </div>
             <div className="w-full  py-1 flex items-center justify-between">
                 <h1 className="text-xl font-bold text-orange-600" > {convertToMoney(harga)} </h1>
-                <button onClick={() => setfoodOrder(!foodOrder)} className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>
+                {!customertable && <button onClick={() => setfoodOrder(!foodOrder)} className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>}
             </div>
         </div>
         <Modal_order topping={toppinglist} id={id} table={table} setOpen={setfoodOrder} open={foodOrder} />

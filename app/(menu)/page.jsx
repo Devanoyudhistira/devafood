@@ -46,6 +46,7 @@ export default async function Home({ searchParams }) {
   const userid = userdata?.user?.id
   const { data: tabledata } = await supabase.schema("devafood").from("meja").select("nomer_meja,uuid,status,id").eq("uuid", userid).single()
   const customertable = tabledata ? tabledata.status === "kosong" : true  
+  console.log(tabledata)
   return (
     <>
       <WrapperMenu tabledata={tabledata?.id} topping={topping} customertable={customertable} food={food} searchquery={searchquery} />
