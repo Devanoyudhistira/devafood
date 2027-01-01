@@ -8,7 +8,8 @@ import { useState } from "react";
 import { Badge } from "../ui/badge";
 
 
-export default function Toppick({ image, name, harga, topping, id, customertable }) {
+export default function Toppick({ image, name, harga, topping, id, customertable,table }) {
+    console.log(id)
     const [foodOrder, setfoodOrder] = useState(false)
     const toppinglist = topping.filter(e => e.makanan === id)
     return <div className="flex flex-col w-45 h-68  shadow-yellow-500 shadow-[2px_2px_4px] shrink-0 gap-1 px-1 py-2   rounded-xl " >
@@ -23,6 +24,6 @@ export default function Toppick({ image, name, harga, topping, id, customertable
             <h1 className="font-bold text-xl text-orange-600 " > {convertToMoney(harga)} </h1>
             {!customertable && <button onClick={() => setfoodOrder(!foodOrder)} className="bg-orange-400  shadow-[1px_1px_10px] shadow-orange-600 rounded-xl p-1 text-white" type="submit"> <PlusIcon /> </button>}
         </div>
-        <Modal_order topping={toppinglist} setOpen={setfoodOrder} open={foodOrder} />
+        <Modal_order table={table} id={id} topping={toppinglist} setOpen={setfoodOrder} open={foodOrder} />
     </div>
 }

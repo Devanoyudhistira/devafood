@@ -19,7 +19,7 @@ export default function Menucontainer({ food, table, searchtrue,data,customertab
         {!searchtrue && <h1 className={`text-2xl text-orange-400 capitalize font-semibold ${alatsi.className}`} > Top Picks on the table </h1>}
         <div className="flex items-center gap-6 pb-2 overflow-x-auto mt-2" >
           {!searchtrue ? food.slice(0, 3).map(e =>
-            <Toppick customertable={customertable} key={e.id} id={e.id} harga={e.harga} topping={data} name={e.name} image={e.gambar ? e.gambar.trimEnd() : null} />
+            <Toppick customertable={customertable} table={table} key={e.id} id={e.id} harga={e.harga} topping={data} name={e.name} image={e.gambar ? e.gambar.trimEnd() : null} />
           ) : <h1 className="text-3xl font-semibold  text-orange-600" > your search result </h1> }
         </div>
       </div>
