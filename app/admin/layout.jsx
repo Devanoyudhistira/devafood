@@ -20,8 +20,8 @@ export default async function Layoutadmin({ children }) {
     //     redirect("/")
     // }
     return (
-        <div className="w-max h-max pb-40 " >
-            <nav className="w-screen h-13 px-2 flex justify-between items-center  border-b border-orange-950 gap-4" >
+        <div className="w-screen overflow-hidden h-max pb-40 px-3 " >
+            <nav className="w-full h-13 px-2 flex justify-between items-center  border-b border-orange-950 gap-4" >
                 <div className="flex items-center" > 
                     <People size={25} />
                     <h1 className="text-xl font-extrabold text-orange-600" > devafood </h1>

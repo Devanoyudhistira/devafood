@@ -27,43 +27,45 @@ export default function FoodTable({ data }) {
         return data.name
     }
     const deletefunction = async (id) => toast.promise(deletedata(id), { error: "delete failed", loading: "loading...", success: (data) => `${data} succesfully deleted` })
-    return <div>
+    return <div className="flex h-full w-full overflow-hidden min-h-0 flex-col">
         <Toaster />
-        <Table className="w-full ">
-            <TableHeader>
-                <TableRow>
-                    <TableHead className={`w-30`} >Dish</TableHead>
-                    <TableHead className={`w-10`} >Category</TableHead>
-                    <TableHead className={`w-10`} >Price</TableHead>
-                    <TableHead className={`w-7`} >Status</TableHead>
-                    <TableHead className={`w-12`} >Action</TableHead>
-                </TableRow>
-            </TableHeader>
-
-            <TableBody>
-                {data.map(e =>
-                    <TableRow key={e.id}>
-                        <TableCell>{e.name}</TableCell>
-                        <TableCell>
-                            <Badge variant="outline" className={`capitalize font-semibold`}>{e.jenis}</Badge>
-                        </TableCell>
-                        <TableCell className={`font-bold text-orange-500`} >{convertToMoney(e.harga)}</TableCell>
-                        <TableCell>
-                            <Badge variant="outline" className={`text-sm font-medium bg-orange-300`} >{e.status}</Badge>
-                        </TableCell>
-                        <TableCell  >
-                            <div className="flex items-center gap-2">
-                                <Link href={"admin/update/" + e.id} >
-                                    <Button className={`rounded-md flex items-center gap-1 bg-orange-100 text-orange-600`} variant="outline"> Update <Pen className="size-4" /> </Button>
-                                </Link>
-                                <Button disabled={pending} onClick={() => deletefunction(e.id)} className={`rounded-md`} variant="destructive" size="icon-sm">
-                                    {pending ? <Spinner /> : <Trash2 />}
-                                </Button>
-                            </div>
-                        </TableCell>
+        <div className="min-h-0 flex-1 rounded-md  [&>div]:h-full [&>div]:overflow-auto">
+            <Table className="w-full min-w-150">
+                <TableHeader className="sticky top-0 z-10 bg-background shadow-[0_1px_0_var(--border)]">
+                    <TableRow>
+                        <TableHead>Dish</TableHead>
+                        <TableHead className="w-28">Category</TableHead>
+                        <TableHead className="w-32">Price</TableHead>
+                        <TableHead className="w-28">Status</TableHead>
+                        <TableHead className="w-36">Action</TableHead>
                     </TableRow>
-                )}
-            </TableBody>
-        </Table>
+                </TableHeader>
+
+                <TableBody>
+                    {data.map(e =>
+                        <TableRow key={e.id}>
+                            <TableCell>{e.name}</TableCell>
+                            <TableCell>
+                                <Badge variant="outline" className={`capitalize font-semibold`}>{e.jenis}</Badge>
+                            </TableCell>
+                            <TableCell className={`font-bold text-orange-500`} >{convertToMoney(e.harga)}</TableCell>
+                            <TableCell>
+                                <Badge variant="outline" className={`text-sm font-medium bg-orange-300`} >{e.status}</Badge>
+                            </TableCell>
+                            <TableCell  >
+                                <div className="flex items-center gap-2">
+                                    <Link href={"admin/update/" + e.id} >
+                                        <Button className={`rounded-md flex items-center gap-1 bg-orange-100 text-orange-600`} variant="outline"> Update <Pen className="size-4" /> </Button>
+                                    </Link>
+                                    <Button disabled={pending} onClick={() => deletefunction(e.id)} className={`rounded-md`} variant="destructive" size="icon-sm">
+                                        {pending ? <Spinner /> : <Trash2 />}
+                                    </Button>
+                                </div>
+                            </TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </div>
     </div>
 }
